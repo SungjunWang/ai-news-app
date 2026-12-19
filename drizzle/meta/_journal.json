@@ -8,6 +8,13 @@
       "when": 1788756596621,
       "tag": "0000_open_victor_mancha",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797724384165,
+      "tag": "0001_curious_anthem",
+      "breakpoints": true
     }
   ]
 }
