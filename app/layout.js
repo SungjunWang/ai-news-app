@@ -1,4 +1,5 @@
 import { ClerkProvider } from '@clerk/nextjs';
+import { koKR } from '@clerk/localizations';
 import { Geist } from 'next/font/google';
 import './globals.css';
 
@@ -14,7 +15,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      localization={koKR}
+      afterSignOutUrl="/sign-in"
+      appearance={{
+        variables: { colorPrimary: '#2563EB', borderRadius: '0.5rem' },
+      }}
+    >
       <html lang="ko" className={`${geistSans.variable} h-full antialiased`}>
         <body className="min-h-full flex flex-col bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
           {children}

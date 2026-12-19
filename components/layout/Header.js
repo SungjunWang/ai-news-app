@@ -7,7 +7,7 @@ export default function Header() {
         <h1 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
           AI 뉴스 수집기
         </h1>
-        <UserButton afterSignOutUrl="/sign-in" />
+        <UserButton />
       </div>
     </header>
   );
