@@ -7,6 +7,7 @@ export default function NewsCard({ article, category, onDelete }) {
   const [saved, setSaved] = useState(!!article.notionPageId);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
 
   async function handleDelete() {
     if (deleting) return;
@@ -77,11 +78,15 @@ export default function NewsCard({ article, category, onDelete }) {
       </button>
 
       {/* 썸네일 */}
-      {article.imageUrl && (
+      {/* 로드 실패 시 영역 자체를 제거 (alt 텍스트가 제목으로 중복 노출되는 것을 방지) */}
+      {article.imageUrl && !imageFailed && (
         <img
           src={article.imageUrl}
-          alt={article.translatedTitle ?? article.originalTitle ?? ''}
-          className="aspect-video w-full object-cover"
+          alt=""
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => setImageFailed(true)}
+          className="aspect-video w-full bg-gray-100 object-cover dark:bg-gray-800"
         />
       )}
 

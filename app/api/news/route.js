@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
 import { db } from '@/lib/db'
 import { articles, categories } from '@/lib/db/schema'
-import { eq, desc, count, and, or, ilike } from 'drizzle-orm'
+import { eq, desc, count, and, or, ilike, sql } from 'drizzle-orm'
 
 const PAGE_SIZE = 15
 
@@ -45,7 +45,7 @@ export async function GET(request) {
       .select()
       .from(articles)
       .leftJoin(categories, eq(articles.categoryId, categories.id))
-      .orderBy(desc(articles.publishedAt))
+      .orderBy(sql`${articles.publishedAt} desc nulls last`, desc(articles.id))
       .limit(PAGE_SIZE)
       .offset((page - 1) * PAGE_SIZE)
 
