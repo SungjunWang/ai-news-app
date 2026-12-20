@@ -3,19 +3,12 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 @AGENTS.md
-@ui.md
 
 해외 AI 뉴스를 RSS로 수집 → Claude API로 한국어 번역/3~4문장 요약/카테고리 분류 → 카드로 표시, 중요 기사는 Notion에 저장하는 웹앱. 제품 요구사항은 `PRD.md`, UI 규칙은 `ui.md` 참조.
 
 **PRD와 코드가 다른 부분은 코드가 우선이다.** (PRD는 Next.js 15 / Verge Tech 피드 / '기타' 폴백으로 적혀 있으나 실제 구현은 아래와 같음)
 
 ## 개발 명령어
-
-```bash
-npm run dev      # 개발 서버
-npm run build    # 프로덕션 빌드
-npm run lint     # ESLint
-```
 
 테스트 러너는 설정돼 있지 않음. Drizzle 마이그레이션:
 
@@ -38,10 +31,7 @@ npx drizzle-kit studio     # DB 브라우저
 
 **Next.js 16 App Router + Clerk + Neon(Drizzle) + Claude API + Notion MCP.**
 
-- `app/(auth)/` — Clerk 로그인/회원가입 (`[[...rest]]` catch-all)
 - `app/(main)/` — 대시보드 (`middleware.js`가 `/dashboard(.*)`만 `auth.protect()`). API 라우트는 미들웨어가 막지 않으므로 각 핸들러가 직접 인증해야 함
-- `app/api/` — REST 엔드포인트
-- `components/` — `news/`, `category/`, `layout/` (UI 클라이언트 컴포넌트)
 
 ### 뉴스 수집 파이프라인
 
@@ -81,13 +71,3 @@ NOTION_MCP_SERVER_URL=
 NOTION_DATABASE_ID=
 ADMIN_USER_IDS=       # 쓰기 API 허용 Clerk userId (쉼표로 여러 개)
 ```
-
-## 개발 도구 (.claude/)
-
-- `.mcp.json`: Neon MCP 서버 (`https://mcp.neon.tech/mcp`) 등록
-- `.claude/agents/code-reviewer.md`, `.claude/skills/code-review/`: 코드 리뷰용 에이전트·스킬 (규칙은 `conventions.md`)
-- `.github/workflows/claude.yml`: GitHub에서 Claude 연동
-
-### `/news-workflow [브랜치명]`
-
-새 기능 개발 시 브랜치 생성부터 main 병합까지 안내하는 커스텀 명령어 (정의: `.claude/commands/news-workflow.md`). 브랜치명을 생략하면 기능 설명을 받아 이름을 제안한다. 흐름: 현재 브랜치 확인(main이 아니면 경고) → 브랜치 생성 → 컨벤션 리마인드 → "완료"/"done" 입력 시 변경 파일 확인·커밋 메시지 제안·커밋·main 병합 → 요약.

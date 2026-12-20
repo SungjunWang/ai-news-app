@@ -2,7 +2,7 @@
 name: code-review
 description: 커밋 전 변경된 코드를 검토한다. 코딩 컨벤션 준수 여부와 코드 품질을 점검한다.
 disable-model-invocation: true
-allow-tools: Bash(git *)
+allowed-tools: Bash(git *)
 ---
 
 1. 현재 브랜치에서 변경된 코드를 가져온 후.
