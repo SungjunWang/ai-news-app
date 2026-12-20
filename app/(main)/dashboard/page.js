@@ -104,8 +104,8 @@ export default function DashboardPage() {
   return (
     <div>
       {/* 헤더 영역: 제목 + 배지 + 뉴스 가져오기 버튼 */}
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col items-start gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
             AI 뉴스 대시보드
           </h1>
@@ -119,7 +119,7 @@ export default function DashboardPage() {
       </div>
 
       {/* 카테고리 바 + 키워드 검색 */}
-      <div className="flex items-center justify-between gap-4 mb-6">
+      <div className="flex flex-col gap-4 mb-6 md:flex-row md:items-center md:justify-between">
         <CategoryFilter
           categories={categories}
           activeCategory={activeCategory}

@@ -177,7 +177,7 @@ grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5
 - 출처: `text-xs text-gray-400`
 - 제목: `translatedTitle ?? originalTitle`. 요약은 `translatedSummary`가 있을 때만 표시
 - 날짜: `toLocaleDateString('ko-KR', { year, month: 'long', day })`, `tabular-nums`
-- **삭제 버튼**: 우상단 `absolute top-3 right-3 h-7 w-7 rounded-full`, 평소 `opacity-0` → `group-hover:opacity-100` / `focus-visible:opacity-100`, 버튼 hover 시 붉은 톤. `aria-label="기사 삭제"`
+- **삭제 버튼**: 우상단 `absolute top-3 right-3 h-7 w-7 rounded-full`, 평소 `opacity-0` → `group-hover:opacity-100` / `focus-visible:opacity-100`, 터치 기기는 항상 표시, 버튼 hover 시 붉은 톤. `aria-label="기사 삭제"`
 - **원문 보기**: `target="_blank" rel="noopener noreferrer"`, `text-xs font-medium text-blue-600 hover:underline`
 - **Notion 저장 버튼** 상태:
 
@@ -242,8 +242,10 @@ grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5
 
 | 중단점 | 동작 |
 |--------|------|
-| 기본 (모바일) | 카드 1열 |
-| `sm:` (640px+) | 카드 2열 |
+| 기본 (모바일) | 카드 1열(세로로 한 장씩). 제목 행은 세로 배치, 페이지네이션은 `flex-wrap` + `처음`/`끝` 숨김 |
+| `sm:` (640px+) | 카드 2열. 제목 행 가로 배치, 페이지네이션 `처음`/`끝` 표시 |
+| `md:` (768px+) | 카테고리 필터와 키워드 검색이 한 줄에 나란히 (모바일은 세로) |
 | `lg:` (1024px+) | 카드 3열 |
 
-콘텐츠 최대 너비는 `max-w-7xl`로 고정하고 좌우 패딩은 `px-4`.
+- 콘텐츠 최대 너비는 `max-w-7xl`로 고정하고 좌우 패딩은 `px-4`
+- 터치 기기(hover 없음)에서는 카드 삭제 버튼을 항상 표시한다: `[@media(hover:none)]:opacity-100`

@@ -57,7 +57,7 @@ export default function NewsCard({ article, category, onDelete }) {
       <button
         onClick={handleDelete}
         disabled={deleting}
-        className="absolute top-3 right-3 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-gray-400 opacity-0 shadow-sm transition-opacity hover:bg-red-50 hover:text-red-500 focus-visible:opacity-100 group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-gray-800/90 dark:text-gray-500 dark:hover:bg-red-950 dark:hover:text-red-400"
+        className="absolute top-3 right-3 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-gray-400 opacity-0 shadow-sm transition-opacity [@media(hover:none)]:opacity-100 hover:bg-red-50 hover:text-red-500 focus-visible:opacity-100 group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-gray-800/90 dark:text-gray-500 dark:hover:bg-red-950 dark:hover:text-red-400"
         title="삭제"
         aria-label="기사 삭제"
       >

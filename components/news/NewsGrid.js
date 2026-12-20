@@ -112,11 +112,11 @@ export default function NewsGrid({
 
       {/* 페이지네이션: 로딩 중에도 유지하되 비활성화 */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 mt-8">
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
           <button
             onClick={() => onPageChange(1)}
             disabled={loading || page === 1}
-            className={BTN_BASE}
+            className={`${BTN_BASE} hidden sm:inline-block`}
           >
             처음
           </button>
@@ -163,7 +163,7 @@ export default function NewsGrid({
           <button
             onClick={() => onPageChange(totalPages)}
             disabled={loading || page === totalPages}
-            className={BTN_BASE}
+            className={`${BTN_BASE} hidden sm:inline-block`}
           >
             끝
           </button>
