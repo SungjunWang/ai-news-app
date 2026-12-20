@@ -36,8 +36,8 @@ npx drizzle-kit studio     # DB 브라우저
 
 ### 뉴스 수집 파이프라인
 
-1. `POST /api/news/fetch`: `lib/rss/parser.js`의 `fetchAllFeeds()`(TechCrunch AI, The Verge AI 피드 병렬) → DB의 기존 guid와 비교해 신규만 추림 → `lib/claude/processor.js`의 `processArticles()` → `articles`에 `onConflictDoNothing` 삽입
-2. `POST /api/news/process`: 위와 별도로, DB에 이미 있지만 `translated_title`이 비어 있는 기사만 다시 Claude로 처리
+1. `POST /api/news/fetch`: `lib/rss/parser.js`의 `fetchAllFeeds()`(TechCrunch AI, The Verge AI 피드 병렬, 지난 24시간 기사만) → DB의 기존 guid와 비교해 신규만 추림 → Claude 처리 없이 원본 그대로 `articles`에 `onConflictDoNothing` 삽입 (번역·카테고리는 null)
+2. `POST /api/news/process`: DB에 이미 있지만 `translated_title`이 비어 있는 기사(1번에서 저장된 원본 포함)를 Claude로 처리
 3. `GET /api/news`(필터·페이지네이션), `GET /api/news/count`, `DELETE /api/news/[id]`
 4. `POST /api/notion` → `lib/notion/mcp.js`가 Notion MCP 서버로 저장하고 `articles.notion_page_id` 기록
 
