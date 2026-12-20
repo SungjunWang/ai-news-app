@@ -51,24 +51,19 @@ export default function NewsCard({ article, category, onDelete }) {
   }
 
   return (
-    <article
-      className="news-card group relative bg-white dark:bg-gray-900 flex flex-col overflow-hidden"
-      style={{ '--accent': accentColor }}
-    >
-      {/* 카테고리 컬러 액센트 바 */}
-      <div className="accent-bar" />
-
-      {/* 삭제 버튼 */}
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
+      {/* 삭제 버튼: 카드 hover/포커스 시에만 표시 */}
       <button
         onClick={handleDelete}
         disabled={deleting}
-        className="delete-btn absolute top-3 right-3 z-10 w-6 h-6 flex items-center justify-center rounded-full"
+        className="absolute top-3 right-3 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-gray-400 opacity-0 shadow-sm transition-opacity hover:bg-red-50 hover:text-red-500 focus-visible:opacity-100 group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-gray-800/90 dark:text-gray-500 dark:hover:bg-red-950 dark:hover:text-red-400"
         title="삭제"
+        aria-label="기사 삭제"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="9"
-          height="9"
+          width="12"
+          height="12"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -83,25 +78,23 @@ export default function NewsCard({ article, category, onDelete }) {
 
       {/* 썸네일 */}
       {article.imageUrl && (
-        <div className="thumbnail-wrap overflow-hidden">
-          <img
-            src={article.imageUrl}
-            alt={article.translatedTitle ?? article.originalTitle ?? ''}
-            className="thumbnail w-full aspect-video object-cover"
-          />
-        </div>
+        <img
+          src={article.imageUrl}
+          alt={article.translatedTitle ?? article.originalTitle ?? ''}
+          className="aspect-video w-full object-cover"
+        />
       )}
 
       {/* 본문 */}
-      <div className="p-5 flex flex-col flex-1 gap-0">
+      <div className="flex flex-1 flex-col gap-3 p-5">
         {/* 상단 메타: 카테고리 + 출처 */}
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center justify-between gap-2">
           {category ? (
             <span
-              className="category-badge text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-sm"
+              className="rounded-full px-2.5 py-0.5 text-xs font-medium"
               style={{
                 color: accentColor,
-                backgroundColor: `${accentColor}14`,
+                backgroundColor: `${accentColor}20`,
               }}
             >
               {category.name}
@@ -110,28 +103,28 @@ export default function NewsCard({ article, category, onDelete }) {
             <span />
           )}
           {article.sourceName && (
-            <span className="text-[11px] text-gray-400 dark:text-gray-500 font-medium tracking-wide">
+            <span className="text-xs text-gray-400 dark:text-gray-500">
               {article.sourceName}
             </span>
           )}
         </div>
 
         {/* 제목 */}
-        <h2 className="card-title text-[15px] font-bold text-gray-900 dark:text-gray-100 leading-[1.45] line-clamp-2 mb-3 tracking-tight">
+        <h2 className="line-clamp-2 text-base font-semibold leading-snug text-gray-900 dark:text-gray-100">
           {article.translatedTitle ?? article.originalTitle}
         </h2>
 
         {/* 요약 */}
         {article.translatedSummary && (
-          <p className="text-[13px] text-gray-500 dark:text-gray-400 leading-[1.7] line-clamp-3 flex-1 mb-4">
+          <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
             {article.translatedSummary}
           </p>
         )}
 
-        {/* 구분선 */}
-        <div className="border-t border-gray-100 dark:border-gray-800 pt-3 mt-auto flex items-center justify-between">
+        {/* 하단: 날짜 + 액션 */}
+        <div className="mt-auto flex items-center justify-between border-t border-gray-100 pt-3 dark:border-gray-800">
           {dateLabel ? (
-            <time className="text-[11px] text-gray-400 dark:text-gray-500 tabular-nums">
+            <time className="text-xs tabular-nums text-gray-400 dark:text-gray-500">
               {dateLabel}
             </time>
           ) : (
@@ -144,35 +137,20 @@ export default function NewsCard({ article, category, onDelete }) {
                 href={article.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-400 dark:text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-150"
+                className="text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
               >
                 원문 보기
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="9"
-                  height="9"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
               </a>
             )}
             <button
               onClick={handleSaveToNotion}
               disabled={saved || saving}
-              className={`notion-btn inline-flex items-center gap-1 text-[11px] font-semibold transition-colors duration-150 ${
+              className={`inline-flex items-center gap-1 text-xs font-medium transition-colors ${
                 saved
-                  ? 'text-emerald-500 dark:text-emerald-400 cursor-default'
+                  ? 'cursor-default text-emerald-600 dark:text-emerald-400'
                   : saving
-                    ? 'text-gray-300 dark:text-gray-600 cursor-not-allowed'
-                    : 'text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200'
+                    ? 'cursor-not-allowed text-gray-300 dark:text-gray-600'
+                    : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'
               }`}
               title={saved ? 'Notion에 저장됨' : 'Notion에 저장'}
             >
@@ -180,8 +158,8 @@ export default function NewsCard({ article, category, onDelete }) {
                 <>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="10"
-                    height="10"
+                    width="12"
+                    height="12"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -196,140 +174,12 @@ export default function NewsCard({ article, category, onDelete }) {
               ) : saving ? (
                 '저장 중…'
               ) : (
-                <>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="10"
-                    height="10"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="opacity-70"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <path d="M9 9h1.5v6M13.5 9H15v3.5" />
-                  </svg>
-                  Notion 저장
-                </>
+                'Notion 저장'
               )}
             </button>
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .news-card {
-          border-radius: 12px;
-          border: 1px solid #e5e7eb;
-          transition:
-            box-shadow 0.22s ease,
-            transform 0.22s ease,
-            border-color 0.22s ease;
-          box-shadow:
-            0 1px 3px rgba(0, 0, 0, 0.06),
-            0 1px 2px rgba(0, 0, 0, 0.04);
-        }
-        .news-card:hover {
-          box-shadow:
-            0 10px 32px rgba(0, 0, 0, 0.1),
-            0 2px 8px rgba(0, 0, 0, 0.06);
-          transform: translateY(-3px);
-        }
-        @media (prefers-color-scheme: dark) {
-          .news-card {
-            border-color: #1f2937;
-            box-shadow:
-              0 1px 3px rgba(0, 0, 0, 0.4),
-              0 1px 2px rgba(0, 0, 0, 0.3);
-          }
-          .news-card:hover {
-            box-shadow:
-              0 10px 32px rgba(0, 0, 0, 0.5),
-              0 2px 8px rgba(0, 0, 0, 0.4);
-          }
-        }
-
-        /* 좌측 액센트 바 */
-        .accent-bar {
-          position: absolute;
-          left: 0;
-          top: 0;
-          bottom: 0;
-          width: 3px;
-          background-color: var(--accent);
-          border-radius: 12px 0 0 12px;
-          transform: scaleY(0.4);
-          transform-origin: center;
-          transition:
-            transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-            opacity 0.25s ease;
-          opacity: 0.5;
-        }
-        .news-card:hover .accent-bar {
-          transform: scaleY(1);
-          opacity: 1;
-        }
-
-        /* 썸네일 확대 */
-        .thumbnail {
-          transition: transform 0.35s ease;
-        }
-        .news-card:hover .thumbnail {
-          transform: scale(1.03);
-        }
-
-        /* 삭제 버튼: hover 시에만 표시 */
-        .delete-btn {
-          background: rgba(255, 255, 255, 0.9);
-          color: #cbd5e1;
-          opacity: 0;
-          transition:
-            opacity 0.15s ease,
-            background 0.15s ease,
-            color 0.15s ease;
-          box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-        }
-        .news-card:hover .delete-btn {
-          opacity: 1;
-        }
-        .delete-btn:hover {
-          background: #fef2f2;
-          color: #f87171;
-        }
-        .delete-btn:disabled {
-          opacity: 0.4;
-          cursor: not-allowed;
-        }
-        @media (prefers-color-scheme: dark) {
-          .delete-btn {
-            background: rgba(31, 41, 55, 0.9);
-            color: #6b7280;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-          }
-          .delete-btn:hover {
-            background: #450a0a;
-            color: #fca5a5;
-          }
-        }
-
-        /* 카테고리 뱃지 */
-        .category-badge {
-          letter-spacing: 0.08em;
-        }
-
-        /* 제목 hover 시 살짝 색상 강조 */
-        .news-card:hover .card-title {
-          color: #111827;
-        }
-        @media (prefers-color-scheme: dark) {
-          .news-card:hover .card-title {
-            color: #ffffff;
-          }
-        }
-      `}</style>
     </article>
   );
 }
