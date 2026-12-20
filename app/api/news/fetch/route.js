@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { inArray } from 'drizzle-orm';
+import { inArray, or } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { articles } from '@/lib/db/schema';
 import { fetchAllFeeds } from '@/lib/rss/parser';
@@ -18,21 +18,27 @@ export async function POST() {
       return NextResponse.json({ saved: 0, skipped: 0 });
     }
 
-    // 후보 guid만 조회하여 중복 제거
-    const existingGuids = new Set(
-      (
-        await db
-          .select({ guid: articles.guid })
-          .from(articles)
-          .where(
-            inArray(
-              articles.guid,
-              feedArticles.map((a) => a.guid)
-            )
+    // 후보 guid·URL로 조회하여 중복 제거 (둘 중 하나라도 있으면 제외)
+    const existing = await db
+      .select({ guid: articles.guid, sourceUrl: articles.sourceUrl })
+      .from(articles)
+      .where(
+        or(
+          inArray(
+            articles.guid,
+            feedArticles.map((a) => a.guid)
+          ),
+          inArray(
+            articles.sourceUrl,
+            feedArticles.map((a) => a.sourceUrl)
           )
-      ).map((r) => r.guid)
+        )
+      );
+    const existingGuids = new Set(existing.map((r) => r.guid));
+    const existingUrls = new Set(existing.map((r) => r.sourceUrl));
+    const newArticles = feedArticles.filter(
+      (a) => !existingGuids.has(a.guid) && !existingUrls.has(a.sourceUrl)
     );
-    const newArticles = feedArticles.filter((a) => !existingGuids.has(a.guid));
 
     if (newArticles.length === 0) {
       return NextResponse.json({ saved: 0, skipped: feedArticles.length });

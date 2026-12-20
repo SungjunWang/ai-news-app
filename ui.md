@@ -175,7 +175,7 @@ grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5
 - 본문: `flex flex-1 flex-col gap-3 p-5` — 요소 간 간격은 `gap-3`으로 통일
 - 카테고리 배지: `rounded-full px-2.5 py-0.5 text-xs font-medium` + 카테고리 색 인라인 (카테고리 없으면 빈 `<span />`로 자리 유지)
 - 출처: `text-xs text-gray-400`
-- 제목: `translatedTitle ?? originalTitle`. 요약은 `translatedSummary`가 있을 때만 표시
+- 제목: `translatedTitle ?? originalTitle`. 요약은 `translatedSummary ?? originalSummary`가 있을 때만 표시 (원문 요약은 번역 전 임시 폴백)
 - 날짜: `toLocaleDateString('ko-KR', { year, month: 'long', day })`, `tabular-nums`
 - **삭제 버튼**: 우상단 `absolute top-3 right-3 h-7 w-7 rounded-full`, 평소 `opacity-0` → `group-hover:opacity-100` / `focus-visible:opacity-100`, 터치 기기는 항상 표시, 버튼 hover 시 붉은 톤. `aria-label="기사 삭제"`
 - **원문 보기**: `target="_blank" rel="noopener noreferrer"`, `text-xs font-medium text-blue-600 hover:underline`

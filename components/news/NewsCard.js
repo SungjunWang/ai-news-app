@@ -120,9 +120,9 @@ export default function NewsCard({ article, category, onDelete }) {
         </h2>
 
         {/* 요약 */}
-        {article.translatedSummary && (
+        {(article.translatedSummary ?? article.originalSummary) && (
           <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            {article.translatedSummary}
+            {article.translatedSummary ?? article.originalSummary}
           </p>
         )}
 
