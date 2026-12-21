@@ -89,16 +89,21 @@ export default function DashboardPage() {
 
   function handleNewsFetched() {
     setPage(1);
-    fetchNews(activeCategory, 1);
+    fetchNews(activeCategory, 1, keyword);
     fetchTotalCount();
     // 뉴스 처리 중 새로 만들어진 카테고리를 필터 바에 반영
     fetchCategories();
   }
 
-  // 삭제된 기사를 목록에서 제거
-  function handleArticleDelete(deletedId) {
-    setArticles((prev) => prev.filter((a) => a.id !== deletedId));
+  // 삭제 후 다시 조회해 페이지당 카드 수와 페이지 번호를 맞춤
+  function handleArticleDelete() {
     setTotalNewsCount((prev) => (prev !== null ? prev - 1 : prev));
+    // 마지막 페이지의 마지막 카드를 지우면 이전 페이지로 이동 (useEffect가 재조회)
+    if (articles.length === 1 && page > 1) {
+      setPage(page - 1);
+    } else {
+      fetchNews(activeCategory, page, keyword);
+    }
   }
 
   return (

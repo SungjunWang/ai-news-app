@@ -4,7 +4,7 @@ import { db } from '@/lib/db'
 import { articles, categories } from '@/lib/db/schema'
 import { eq, desc, count, and, or, ilike, sql } from 'drizzle-orm'
 
-const PAGE_SIZE = 15
+const PAGE_SIZE = 6
 
 // GET /api/news - 뉴스 목록 조회 (페이지네이션, 카테고리 필터, 키워드 검색)
 export async function GET(request) {
