@@ -31,7 +31,8 @@ export async function POST() {
 
   // 처리 결과를 DB에 업데이트
   let successCount = 0;
-  let failedCount = 0;
+  // Claude 처리에 실패한 기사는 processed에서 빠지므로 그 수를 먼저 반영
+  let failedCount = unprocessed.length - processed.length;
 
   for (const article of processed) {
     // translatedTitle이 원본과 같으면 처리 실패로 간주
