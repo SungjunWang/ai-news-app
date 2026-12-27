@@ -9,8 +9,13 @@ export async function PUT(request, { params }) {
   const { response } = await requireAdmin();
   if (response) return response;
 
+  const { id: rawId } = await params;
+  const id = parseInt(rawId);
+  if (isNaN(id)) {
+    return NextResponse.json({ error: '잘못된 ID입니다.' }, { status: 400 });
+  }
+
   const { name, slug, color } = await request.json();
-  const id = parseInt(params.id);
 
   try {
     const [updated] = await db
@@ -29,7 +34,11 @@ export async function DELETE(request, { params }) {
   const { response } = await requireAdmin();
   if (response) return response;
 
-  const id = parseInt(params.id);
+  const { id: rawId } = await params;
+  const id = parseInt(rawId);
+  if (isNaN(id)) {
+    return NextResponse.json({ error: '잘못된 ID입니다.' }, { status: 400 });
+  }
 
   try {
     // 해당 카테고리의 기사를 미분류 상태로 변경
