@@ -69,14 +69,27 @@ export async function POST(request) {
         },
       ],
     },
+    // Notion DB의 '출처'는 텍스트 속성이므로 출처명을 원문 링크로 감싸 저장
     출처: {
-      url: article.sourceUrl ?? null,
+      rich_text: [
+        {
+          text: {
+            content: article.sourceName ?? article.sourceUrl ?? '',
+            link: article.sourceUrl ? { url: article.sourceUrl } : null,
+          },
+        },
+      ],
     },
     요약: {
       rich_text: [
         {
           text: {
-            content: article.translatedSummary ?? article.originalSummary ?? '',
+            // Notion rich_text는 한 조각당 최대 2000자
+            content: (
+              article.translatedSummary ??
+              article.originalSummary ??
+              ''
+            ).slice(0, 2000),
           },
         },
       ],
@@ -114,6 +127,16 @@ export async function POST(request) {
     body: JSON.stringify({
       parent: { database_id: databaseId },
       properties,
+      // 페이지 본문에 원문 링크 북마크 추가
+      children: article.sourceUrl
+        ? [
+            {
+              object: 'block',
+              type: 'bookmark',
+              bookmark: { url: article.sourceUrl },
+            },
+          ]
+        : [],
     }),
   });
 

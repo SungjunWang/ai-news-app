@@ -166,7 +166,7 @@ grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5
 │ 제목 (최대 2줄)                │
 │ 요약 (최대 3줄)                │  flex-1
 │ ───────────────────────────  │  border-t pt-3 mt-auto
-│ 날짜        원문 보기  Notion 저장 │
+│ 날짜        원문 보기     뉴스저장 │
 └──────────────────────────────┘
 ```
 
@@ -179,11 +179,12 @@ grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5
 - 날짜: `toLocaleDateString('ko-KR', { year, month: 'long', day })`, `tabular-nums`
 - **삭제 버튼**: 우상단 `absolute top-3 right-3 h-7 w-7 rounded-full`, 평소 `opacity-0` → `group-hover:opacity-100` / `focus-visible:opacity-100`, 터치 기기는 항상 표시, 버튼 hover 시 붉은 톤. `aria-label="기사 삭제"`
 - **원문 보기**: `target="_blank" rel="noopener noreferrer"`, `text-xs font-medium text-blue-600 hover:underline`
-- **Notion 저장 버튼** 상태:
+- **뉴스저장 버튼** 상태:
 
   | 상태 | 표시 | 스타일 |
   |------|------|--------|
-  | 기본 | `Notion 저장` | `text-gray-500 hover:text-gray-900` |
+  | 기본 | `뉴스저장` | `text-gray-500 hover:text-gray-900` |
+  | 실패 | `다시 저장` (title에 오류 메시지) | `text-red-500` |
   | 저장 중 | `저장 중…` | `text-gray-300 cursor-not-allowed` |
   | 저장됨 | 체크 아이콘 + `저장됨` | `text-emerald-600 cursor-default` |
 

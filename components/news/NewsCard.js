@@ -6,6 +6,7 @@ import { useState } from 'react';
 export default function NewsCard({ article, category, onDelete }) {
   const [saved, setSaved] = useState(!!article.notionPageId);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -39,13 +40,23 @@ export default function NewsCard({ article, category, onDelete }) {
   async function handleSaveToNotion() {
     if (saved || saving) return;
     setSaving(true);
+    setSaveError(null);
     try {
       const res = await fetch('/api/notion', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ articleId: article.id }),
       });
-      if (res.ok) setSaved(true);
+      if (res.ok) {
+        // 저장 완료(또는 이미 저장됨) → '저장됨' 상태로 전환
+        setSaved(true);
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setSaveError(data.error ?? '저장에 실패했습니다.');
+      }
+    } catch (error) {
+      console.error('뉴스 저장 요청 오류:', error);
+      setSaveError('저장 요청 중 오류가 발생했습니다.');
     } finally {
       setSaving(false);
     }
@@ -157,7 +168,11 @@ export default function NewsCard({ article, category, onDelete }) {
                     ? 'cursor-not-allowed text-gray-300 dark:text-gray-600'
                     : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'
               }`}
-              title={saved ? 'Notion에 저장됨' : 'Notion에 저장'}
+              title={
+                saved
+                  ? 'Notion에 저장됨'
+                  : (saveError ?? 'Notion DB에 뉴스 저장')
+              }
             >
               {saved ? (
                 <>
@@ -178,8 +193,12 @@ export default function NewsCard({ article, category, onDelete }) {
                 </>
               ) : saving ? (
                 '저장 중…'
+              ) : saveError ? (
+                <span className="text-red-500 dark:text-red-400">
+                  다시 저장
+                </span>
               ) : (
-                'Notion 저장'
+                '뉴스저장'
               )}
             </button>
           </div>
