@@ -8,20 +8,23 @@ export default function NewsCard({ article, category, onDelete }) {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState(null);
   const [imageFailed, setImageFailed] = useState(false);
 
   async function handleDelete() {
     if (deleting) return;
     setDeleting(true);
+    setDeleteError(null);
     try {
       const res = await fetch(`/api/news/${article.id}`, { method: 'DELETE' });
       if (res.ok) {
         onDelete?.(article.id);
       } else {
-        console.error('삭제 실패:', res.status);
+        const data = await res.json().catch(() => ({}));
+        setDeleteError(data.error ?? '삭제에 실패했습니다.');
       }
-    } catch (error) {
-      console.error('삭제 요청 오류:', error);
+    } catch {
+      setDeleteError('삭제 요청 중 오류가 발생했습니다.');
     } finally {
       setDeleting(false);
     }
@@ -54,8 +57,7 @@ export default function NewsCard({ article, category, onDelete }) {
         const data = await res.json().catch(() => ({}));
         setSaveError(data.error ?? '저장에 실패했습니다.');
       }
-    } catch (error) {
-      console.error('뉴스 저장 요청 오류:', error);
+    } catch {
       setSaveError('저장 요청 중 오류가 발생했습니다.');
     } finally {
       setSaving(false);
@@ -134,6 +136,13 @@ export default function NewsCard({ article, category, onDelete }) {
         {(article.translatedSummary ?? article.originalSummary) && (
           <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
             {article.translatedSummary ?? article.originalSummary}
+          </p>
+        )}
+
+        {/* 삭제 실패 안내 */}
+        {deleteError && (
+          <p role="alert" className="text-xs text-red-500 dark:text-red-400">
+            {deleteError}
           </p>
         )}
 
