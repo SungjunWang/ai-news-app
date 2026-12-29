@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path' | { read -r f; echo \"$f\" | grep -qE '\\.(js|jsx)$' && npx prettier --write \"$f\"; } 2>/dev/null || true"
+            "command": "set -o pipefail; PATH=\"$PATH:$HOME/AppData/Local/Microsoft/WinGet/Links\"; f=$(jq -r '.tool_input.file_path // empty' | tr -d '\\r') || exit 1; case \"$f\" in *.js|*.jsx|*.ts|*.tsx) npx prettier --write \"$f\" ;; esac"
           }
         ]
       }
