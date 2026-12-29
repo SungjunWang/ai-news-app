@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { auth } from '@clerk/nextjs/server';
 import { db } from '@/lib/db';
 import { categories } from '@/lib/db/schema';
 import { asc } from 'drizzle-orm';
@@ -6,6 +7,11 @@ import { requireAdmin } from '@/lib/auth';
 
 // GET /api/categories - 카테고리 목록 조회
 export async function GET() {
+  const { userId } = await auth();
+  if (!userId) {
+    return NextResponse.json({ error: '인증이 필요합니다.' }, { status: 401 });
+  }
+
   try {
     const result = await db
       .select()

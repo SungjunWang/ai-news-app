@@ -24,7 +24,7 @@ export async function POST(request) {
     .select()
     .from(articles)
     .where(eq(articles.id, articleId));
-  if (!article) {
+  if (!article || article.deletedAt) {
     return NextResponse.json(
       { error: '기사를 찾을 수 없습니다.' },
       { status: 404 }

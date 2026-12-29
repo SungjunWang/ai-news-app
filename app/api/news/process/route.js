@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { isNull, eq } from 'drizzle-orm';
+import { and, isNull, eq } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { articles, categories } from '@/lib/db/schema';
 import { processArticles } from '@/lib/claude/processor';
@@ -14,7 +14,7 @@ export async function POST() {
   const unprocessed = await db
     .select()
     .from(articles)
-    .where(isNull(articles.translatedTitle));
+    .where(and(isNull(articles.translatedTitle), isNull(articles.deletedAt)));
 
   if (unprocessed.length === 0) {
     return NextResponse.json({ processed: 0, failed: 0, skipped: 0 });
@@ -26,40 +26,40 @@ export async function POST() {
     .from(categories)
     .orderBy(categories.id);
 
-  // Claude로 번역/요약/카테고리 분류
-  const processed = await processArticles(unprocessed, categoryList);
-
-  // 처리 결과를 DB에 업데이트
   let successCount = 0;
-  // Claude 처리에 실패한 기사는 processed에서 빠지므로 그 수를 먼저 반영
-  let failedCount = unprocessed.length - processed.length;
 
-  for (const article of processed) {
-    // translatedTitle이 원본과 같으면 처리 실패로 간주
-    const isFailed =
-      article.translatedTitle === article.originalTitle &&
-      !article.translatedSummary;
+  // 배치가 끝날 때마다 저장 (도중에 시간 초과돼도 앞선 결과는 남음)
+  async function saveBatch(batch) {
+    for (const article of batch) {
+      // translatedTitle이 원본과 같으면 처리 실패로 간주
+      const isFailed =
+        article.translatedTitle === article.originalTitle &&
+        !article.translatedSummary;
+      if (isFailed) continue;
 
-    if (isFailed) {
-      failedCount++;
-      continue;
+      try {
+        await db
+          .update(articles)
+          .set({
+            translatedTitle: article.translatedTitle,
+            translatedSummary: article.translatedSummary,
+            categoryId: article.categoryId,
+          })
+          .where(eq(articles.id, article.id));
+        successCount++;
+      } catch (error) {
+        // 한 건의 저장 실패가 나머지 배치를 막지 않도록 함
+        console.error(`기사 저장 실패 (id ${article.id}):`, error.message);
+      }
     }
-
-    await db
-      .update(articles)
-      .set({
-        translatedTitle: article.translatedTitle,
-        translatedSummary: article.translatedSummary,
-        categoryId: article.categoryId,
-      })
-      .where(eq(articles.id, article.id));
-
-    successCount++;
   }
+
+  // Claude로 번역/요약/카테고리 분류
+  await processArticles(unprocessed, categoryList, saveBatch);
 
   return NextResponse.json({
     processed: successCount,
-    failed: failedCount,
+    failed: unprocessed.length - successCount,
     skipped: 0,
   });
 }

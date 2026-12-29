@@ -52,6 +52,8 @@ npx drizzle-kit studio     # DB 브라우저
 
 `articles.guid`에 unique 제약 + fetch 라우트의 사전 필터. 이미 처리된 기사는 Claude를 다시 호출하지 않아 API 비용을 아낌.
 
+기사 삭제는 `deleted_at`을 채우는 방식(행 유지)이라 다시 수집되지 않음. `articles`를 읽는 새 쿼리는 `isNull(articles.deletedAt)` 조건을 붙일 것.
+
 ### 권한 모델
 
 읽기 API(`GET /api/news`, `/api/news/count`, `/api/categories`)는 로그인만 요구.

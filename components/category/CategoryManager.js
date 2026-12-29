@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { toSlug } from '@/lib/slug';
 
 // 카테고리 추가 모달 컴포넌트
 export default function CategoryManager({ onClose, onAdded }) {
@@ -13,12 +14,7 @@ export default function CategoryManager({ onClose, onAdded }) {
   // 이름 입력 시 슬러그 자동 생성
   function handleNameChange(value) {
     setName(value);
-    setSlug(
-      value
-        .toLowerCase()
-        .replace(/\s+/g, '-')
-        .replace(/[^a-z0-9-]/g, '')
-    );
+    setSlug(toSlug(value));
   }
 
   async function handleSubmit(e) {
