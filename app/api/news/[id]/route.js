@@ -16,7 +16,11 @@ export async function DELETE(request, { params }) {
   }
 
   try {
-    await db.delete(articles).where(eq(articles.id, id));
+    // 행을 지우지 않고 삭제 표시만 함 (guid·URL이 남아 재수집 차단)
+    await db
+      .update(articles)
+      .set({ deletedAt: new Date() })
+      .where(eq(articles.id, id));
     return NextResponse.json({ success: true });
   } catch (error) {
     return NextResponse.json({ error: '뉴스 삭제 실패' }, { status: 500 });
