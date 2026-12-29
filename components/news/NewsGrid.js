@@ -11,8 +11,6 @@ function NewsCardSkeleton() {
       aria-label="뉴스 카드 불러오는 중"
       className="relative bg-white rounded-xl border border-gray-200 shadow-sm flex flex-col overflow-hidden animate-pulse dark:bg-gray-900 dark:border-gray-800"
     >
-      {/* 액센트 바 자리 */}
-      <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gray-200 rounded-l-xl dark:bg-gray-700" />
       <div className="w-full aspect-video bg-gray-100 dark:bg-gray-800" />
       <div className="p-5 flex flex-col gap-3 flex-1">
         <div className="flex items-center justify-between">
