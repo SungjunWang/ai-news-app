@@ -65,7 +65,7 @@ export default function NewsCard({ article, category, onDelete }) {
   }
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-[box-shadow,border-color,transform] duration-200 ease-out hover:border-gray-300 hover:shadow-lg motion-safe:hover:-translate-y-0.5 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-700">
       {/* 삭제 버튼: 카드 hover/포커스 시에만 표시 */}
       <button
         onClick={handleDelete}
@@ -121,20 +121,20 @@ export default function NewsCard({ article, category, onDelete }) {
             <span />
           )}
           {article.sourceName && (
-            <span className="text-xs text-gray-400 dark:text-gray-500">
+            <span className="truncate text-xs font-medium text-gray-500 dark:text-gray-400">
               {article.sourceName}
             </span>
           )}
         </div>
 
         {/* 제목 */}
-        <h2 className="line-clamp-2 text-base font-semibold leading-snug text-gray-900 dark:text-gray-100">
+        <h2 className="line-clamp-2 text-lg font-semibold leading-snug tracking-tight text-gray-900 transition-colors group-hover:text-blue-600 dark:text-gray-100 dark:group-hover:text-blue-400">
           {article.translatedTitle ?? article.originalTitle}
         </h2>
 
         {/* 요약 */}
         {(article.translatedSummary ?? article.originalSummary) && (
-          <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+          <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
             {article.translatedSummary ?? article.originalSummary}
           </p>
         )}
@@ -149,7 +149,7 @@ export default function NewsCard({ article, category, onDelete }) {
         {/* 하단: 날짜 + 액션 */}
         <div className="mt-auto flex items-center justify-between border-t border-gray-100 pt-3 dark:border-gray-800">
           {dateLabel ? (
-            <time className="text-xs tabular-nums text-gray-400 dark:text-gray-500">
+            <time className="text-xs tabular-nums text-gray-500 dark:text-gray-400">
               {dateLabel}
             </time>
           ) : (
@@ -174,7 +174,7 @@ export default function NewsCard({ article, category, onDelete }) {
                 saved
                   ? 'cursor-default text-emerald-600 dark:text-emerald-400'
                   : saving
-                    ? 'cursor-not-allowed text-gray-300 dark:text-gray-600'
+                    ? 'cursor-not-allowed text-gray-400 dark:text-gray-500'
                     : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'
               }`}
               title={
