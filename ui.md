@@ -28,7 +28,7 @@ Tailwind CSS v4 (`@import "tailwindcss"`, `@tailwindcss/postcss`) 기반. 이 �
 | 페이지 배경 | `bg-gray-50` | `dark:bg-gray-950` |
 | 카드·헤더·푸터·모달 배경 | `bg-white` | `dark:bg-gray-900` |
 | 제목 텍스트 | `text-gray-900` | `dark:text-gray-100` |
-| 본문 텍스트 | `text-gray-600` | `dark:text-gray-300` (카드 요약은 `dark:text-gray-400`) |
+| 본문 텍스트 | `text-gray-600` | `dark:text-gray-300` |
 | 보조 텍스트 | `text-gray-400` | `dark:text-gray-500` |
 | 경계선 | `border-gray-200` | `dark:border-gray-800` (입력·보조 버튼은 `dark:border-gray-700`) |
 | 카드 내부 구분선 | `border-gray-100` | `dark:border-gray-800` |
@@ -53,10 +53,10 @@ Tailwind CSS v4 (`@import "tailwindcss"`, `@tailwindcss/postcss`) 기반. 이 �
 | 페이지 제목 (대시보드) | `text-2xl font-bold text-gray-900` |
 | 헤더 앱 이름 | `text-lg font-semibold text-gray-900` |
 | 모달 제목 | `text-base font-semibold text-gray-900` |
-| 카드 제목 | `text-base font-semibold leading-snug line-clamp-2` |
-| 카드 요약 | `text-sm text-gray-600 leading-relaxed line-clamp-3` |
+| 카드 제목 | `text-lg font-semibold leading-snug tracking-tight line-clamp-2` |
+| 카드 요약 | `text-sm text-gray-600 leading-relaxed line-clamp-3` (다크 `dark:text-gray-300`) |
 | 카테고리 배지 (카드) | `text-xs font-medium` |
-| 출처·날짜·액션 (카드) | `text-xs` (날짜는 `tabular-nums`, 액션은 `font-medium`) |
+| 출처·날짜·액션 (카드) | `text-xs` (출처는 `font-medium text-gray-700`, 날짜는 `tabular-nums`, 액션은 `font-medium`) |
 | 버튼·입력·탭 | `text-sm font-medium` (입력은 `font-medium` 없음) |
 | 폼 레이블·푸터·빈 상태 보조 | `text-xs` |
 
@@ -162,19 +162,20 @@ grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5
 ```
 ┌──────────────────────────────┐
 │ [썸네일 - 있을 때만]      [✕]  │  aspect-video object-cover / 삭제 버튼 (hover 시)
-│ [카테고리]            [출처]   │  메타
-│ 제목 (최대 2줄)                │
-│ 요약 (최대 3줄)                │  flex-1
+│ [카테고리]                     │  메타 (상단, 있을 때만)
+│ 제목 (최대 2줄)                │  ┐ flex-1 묶음
+│ 요약 (최대 3줄)                │  ┘
 │ ───────────────────────────  │  border-t pt-3 mt-auto
-│ 날짜        원문 보기     뉴스저장 │
+│ 출처 · 날짜   원문 보기     뉴스저장 │
 └──────────────────────────────┘
 ```
 
-- 카드: `group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-900`
-- hover 효과는 그림자 강화뿐이다 (이동·확대·액센트 바 없음)
+- 카드: `group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-gray-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-700 dark:hover:shadow-black/40`
+- hover 효과: 그림자 강화 + 경계선 미세 강조 + 제목 색을 `text-blue-600`(다크 `text-blue-400`)으로 전환 (`group-hover:`). 이동·확대·액센트 바는 쓰지 않는다
+- 본문 간격: 카테고리 · 제목/요약 묶음 · 하단 메타 사이 `gap-4`, 제목·요약 사이 `gap-2`
 - 본문: `flex flex-1 flex-col gap-3 p-5` — 요소 간 간격은 `gap-3`으로 통일
 - 카테고리 배지: `rounded-full px-2.5 py-0.5 text-xs font-medium` + 카테고리 색 인라인 (카테고리 없으면 빈 `<span />`로 자리 유지)
-- 출처: `text-xs text-gray-400`
+- 출처: `text-xs font-medium text-gray-700 dark:text-gray-300` (날짜와 `·` 구분자로 한 줄에 묶음, 출처 줄은 `truncate`)
 - 제목: `translatedTitle ?? originalTitle`. 요약은 `translatedSummary ?? originalSummary`가 있을 때만 표시 (원문 요약은 번역 전 임시 폴백)
 - 날짜: `toLocaleDateString('ko-KR', { year, month: 'long', day })`, `tabular-nums`
 - **삭제 버튼**: 우상단 `absolute top-3 right-3 h-7 w-7 rounded-full`, 평소 `opacity-0` → `group-hover:opacity-100` / `focus-visible:opacity-100`, 터치 기기는 항상 표시, 버튼 hover 시 붉은 톤. `aria-label="기사 삭제"`
@@ -237,6 +238,7 @@ grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5
 | 카드 그리드 간격 | `gap-5` |
 | 카드 내부 패딩·간격 | `p-5`, `gap-3` |
 | 인라인 요소 간격 | `gap-2` (카드 하단 액션은 `gap-3`) |
+| 카드 본문 간격 | `p-5`, `gap-4` (제목·요약 묶음은 `gap-2`) |
 | 접근성 | 아이콘 전용 버튼에 `aria-label`/`title`, 로딩 영역 `aria-busy`, 현재 페이지 `aria-current` |
 
 ## 반응형 중단점
