@@ -171,7 +171,8 @@ grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5
 ```
 
 - 카드: `group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-gray-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-700 dark:hover:shadow-black/40`
-- hover 효과: 그림자 강화 + 경계선 미세 강조 + 제목 색을 `text-blue-600`(다크 `text-blue-400`)으로 전환 (`group-hover:`). 이동·확대·액센트 바는 쓰지 않는다
+- 카테고리 액센트 바: 카드 왼쪽 가장자리 `absolute inset-y-0 left-0 w-1`, 카테고리 색(없으면 `#94A3B8`) 인라인, 평소 `scale-y-50` → hover `group-hover:scale-y-100`로 전체 높이까지 확장 (`transition-transform duration-300`)
+- hover 효과: 그림자 강화 + 경계선 미세 강조 + 제목 색을 `text-blue-600`(다크 `text-blue-400`)으로 전환 + 액센트 바 확장 (`group-hover:`). 카드 자체의 이동·확대는 쓰지 않는다
 - 본문 간격: 카테고리 · 제목/요약 묶음 · 하단 메타 사이 `gap-4`, 제목·요약 사이 `gap-2`
 - 본문: `flex flex-1 flex-col gap-3 p-5` — 요소 간 간격은 `gap-3`으로 통일
 - 카테고리 배지: `rounded-full px-2.5 py-0.5 text-xs font-medium` + 카테고리 색 인라인 (카테고리 없으면 빈 `<span />`로 자리 유지)
