@@ -174,8 +174,8 @@ grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5
 - 카테고리 액센트 바: 카드 왼쪽 가장자리 `absolute inset-y-0 left-0 w-1`, 카테고리 색(없으면 `#94A3B8`) 인라인, 평소 `scale-y-50` → hover `group-hover:scale-y-100`로 전체 높이까지 확장 (`transition-transform duration-300`)
 - hover 효과: 그림자 강화 + 경계선 미세 강조 + 제목 색을 `text-blue-600`(다크 `text-blue-400`)으로 전환 + 액센트 바 확장 (`group-hover:`). 카드 자체의 이동·확대는 쓰지 않는다
 - 본문 간격: 카테고리 · 제목/요약 묶음 · 하단 메타 사이 `gap-4`, 제목·요약 사이 `gap-2`
-- 본문: `flex flex-1 flex-col gap-3 p-5` — 요소 간 간격은 `gap-3`으로 통일
-- 카테고리 배지: `rounded-full px-2.5 py-0.5 text-xs font-medium` + 카테고리 색 인라인 (카테고리 없으면 빈 `<span />`로 자리 유지)
+- 본문: `flex flex-1 flex-col gap-4 p-5` — 상단 배지 · 제목/요약 묶음 · 하단 메타 사이 간격은 `gap-4`
+- 카테고리 배지: `rounded-full px-2.5 py-0.5 text-xs font-medium` + 카테고리 색 인라인 (카테고리가 없으면 배지 자체를 렌더링하지 않는다)
 - 출처: `text-xs font-medium text-gray-700 dark:text-gray-300` (날짜와 `·` 구분자로 한 줄에 묶음, 출처 줄은 `truncate`)
 - 제목: `translatedTitle ?? originalTitle`. 요약은 `translatedSummary ?? originalSummary`가 있을 때만 표시 (원문 요약은 번역 전 임시 폴백)
 - 날짜: `toLocaleDateString('ko-KR', { year, month: 'long', day })`, `tabular-nums`
@@ -237,9 +237,8 @@ grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5
 | 비활성 | `disabled:opacity-50 disabled:cursor-not-allowed` (보조 버튼은 `opacity-40`) |
 | 섹션 간격 | `mb-6` |
 | 카드 그리드 간격 | `gap-5` |
-| 카드 내부 패딩·간격 | `p-5`, `gap-3` |
+| 카드 내부 패딩·간격 | `p-5`, `gap-4` (제목·요약 묶음은 `gap-2`) |
 | 인라인 요소 간격 | `gap-2` (카드 하단 액션은 `gap-3`) |
-| 카드 본문 간격 | `p-5`, `gap-4` (제목·요약 묶음은 `gap-2`) |
 | 접근성 | 아이콘 전용 버튼에 `aria-label`/`title`, 로딩 영역 `aria-busy`, 현재 페이지 `aria-current` |
 
 ## 반응형 중단점
