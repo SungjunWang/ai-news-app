@@ -65,7 +65,7 @@ export default function NewsCard({ article, category, onDelete }) {
   }
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-gray-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-700 dark:hover:shadow-black/40">
       {/* 삭제 버튼: 카드 hover/포커스 시에만 표시 */}
       <button
         onClick={handleDelete}
@@ -104,12 +104,12 @@ export default function NewsCard({ article, category, onDelete }) {
       )}
 
       {/* 본문 */}
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        {/* 상단 메타: 카테고리 + 출처 */}
-        <div className="flex items-center justify-between gap-2">
-          {category ? (
+      <div className="flex flex-1 flex-col gap-4 p-5">
+        {/* 카테고리 배지 */}
+        {category && (
+          <div>
             <span
-              className="rounded-full px-2.5 py-0.5 text-xs font-medium"
+              className="inline-block rounded-full px-2.5 py-0.5 text-xs font-medium"
               style={{
                 color: accentColor,
                 backgroundColor: `${accentColor}20`,
@@ -117,27 +117,21 @@ export default function NewsCard({ article, category, onDelete }) {
             >
               {category.name}
             </span>
-          ) : (
-            <span />
-          )}
-          {article.sourceName && (
-            <span className="text-xs text-gray-400 dark:text-gray-500">
-              {article.sourceName}
-            </span>
+          </div>
+        )}
+
+        {/* 제목 + 요약: 카드의 주 콘텐츠 (남는 높이를 채워 하단 메타를 아래로 밀어냄) */}
+        <div className="flex flex-1 flex-col gap-2">
+          <h2 className="line-clamp-2 text-lg font-semibold leading-snug tracking-tight text-gray-900 transition-colors group-hover:text-blue-600 dark:text-gray-100 dark:group-hover:text-blue-400">
+            {article.translatedTitle ?? article.originalTitle}
+          </h2>
+
+          {(article.translatedSummary ?? article.originalSummary) && (
+            <p className="line-clamp-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+              {article.translatedSummary ?? article.originalSummary}
+            </p>
           )}
         </div>
-
-        {/* 제목 */}
-        <h2 className="line-clamp-2 text-base font-semibold leading-snug text-gray-900 dark:text-gray-100">
-          {article.translatedTitle ?? article.originalTitle}
-        </h2>
-
-        {/* 요약 */}
-        {(article.translatedSummary ?? article.originalSummary) && (
-          <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            {article.translatedSummary ?? article.originalSummary}
-          </p>
-        )}
 
         {/* 삭제 실패 안내 */}
         {deleteError && (
@@ -146,17 +140,28 @@ export default function NewsCard({ article, category, onDelete }) {
           </p>
         )}
 
-        {/* 하단: 날짜 + 액션 */}
-        <div className="mt-auto flex items-center justify-between border-t border-gray-100 pt-3 dark:border-gray-800">
-          {dateLabel ? (
-            <time className="text-xs tabular-nums text-gray-400 dark:text-gray-500">
-              {dateLabel}
-            </time>
-          ) : (
-            <span />
-          )}
+        {/* 하단: 출처 · 날짜 + 액션 */}
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-gray-100 pt-3 dark:border-gray-800">
+          <div className="flex min-w-0 items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+            {article.sourceName && (
+              <span className="truncate font-medium text-gray-700 dark:text-gray-300">
+                {article.sourceName}
+              </span>
+            )}
+            {article.sourceName && dateLabel && (
+              <span
+                aria-hidden="true"
+                className="text-gray-300 dark:text-gray-600"
+              >
+                ·
+              </span>
+            )}
+            {dateLabel && (
+              <time className="shrink-0 tabular-nums">{dateLabel}</time>
+            )}
+          </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             {article.sourceUrl && (
               <a
                 href={article.sourceUrl}
