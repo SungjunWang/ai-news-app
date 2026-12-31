@@ -66,6 +66,13 @@ export default function NewsCard({ article, category, onDelete }) {
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-gray-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-700 dark:hover:shadow-black/40">
+      {/* 카테고리 색 액센트 바: 평소 세로 절반 높이, hover 시 카드 전체 높이로 확장 */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-y-0 left-0 w-1 origin-center scale-y-50 transition-transform duration-300 ease-out group-hover:scale-y-100"
+        style={{ backgroundColor: accentColor }}
+      />
+
       {/* 삭제 버튼: 카드 hover/포커스 시에만 표시 */}
       <button
         onClick={handleDelete}
