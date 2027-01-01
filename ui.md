@@ -15,7 +15,7 @@ Tailwind CSS v4 (`@import "tailwindcss"`, `@tailwindcss/postcss`) 기반. 이 �
 - 기본은 Tailwind 유틸리티 클래스. `tailwind.config.js`는 없으며 토큰은 `app/globals.css`의 `@theme inline`에서 관리
 - 동적 값(카테고리 색상 등)만 인라인 `style` 사용
 - `<style jsx>`·커스텀 CSS는 쓰지 않는다. 호버·포커스 효과도 `hover:`, `group-hover:`, `focus-visible:` 유틸리티로 처리
-- 다크 모드: 시스템 설정(`prefers-color-scheme`)을 따른다. 모든 색상 클래스에는 `dark:` 짝을 함께 작성한다
+- 다크 모드: `app/globals.css`의 `@custom-variant dark (&:where(.dark, .dark *))`로 `<html>`의 `dark` 클래스 기준으로 동작한다. 헤더의 테마 토글(`ThemeToggle`)로 전환하며 선택은 localStorage `theme`(`dark`/`light`)에 저장되고, 저장값이 없으면 시스템 설정(`prefers-color-scheme`)을 따른다. `app/layout.js`의 인라인 스크립트가 첫 페인트 전에 클래스를 적용해 깜빡임을 막는다. 모든 색상 클래스에는 `dark:` 짝을 함께 작성한다
 - 아이콘: 외부 라이브러리 없이 인라인 SVG (`stroke="currentColor"`, `strokeLinecap="round"`, `strokeLinejoin="round"`)
 - 문구는 한국어
 
@@ -68,7 +68,7 @@ Tailwind CSS v4 (`@import "tailwindcss"`, `@tailwindcss/postcss`) 기반. 이 �
 
 ```
 ┌──────────────────────────────────────────┐
-│ Header   앱 이름                [UserButton] │  border-b
+│ Header   앱 이름        [테마 토글] [UserButton] │  border-b
 ├──────────────────────────────────────────┤
 │ main  container mx-auto max-w-7xl px-4 py-6 │
 │   제목 + 총 개수 배지            [뉴스 가져오기] │
@@ -95,7 +95,18 @@ Tailwind CSS v4 (`@import "tailwindcss"`, `@tailwindcss/postcss`) 기반. 이 �
 bg-white border-b border-gray-200 px-4 py-3 dark:bg-gray-900 dark:border-gray-800
 ```
 
-내부는 `container mx-auto max-w-7xl flex items-center justify-between`. 좌측 앱 이름, 우측 Clerk `<UserButton />`.
+내부는 `container mx-auto max-w-7xl flex items-center justify-between`. 좌측 앱 이름, 우측 `flex items-center gap-3` 안에 테마 토글 → Clerk `<UserButton />`.
+
+### 테마 토글 (`components/layout/ThemeToggle.js`)
+
+```
+flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-600
+hover:bg-gray-50 hover:text-gray-900 transition-colors
+focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500
+dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100
+```
+
+라이트 모드에서는 달 아이콘, 다크 모드에서는 해 아이콘(18px). 클릭할 때마다 전환하며 `aria-label`/`title`은 `다크 모드로 전환`/`라이트 모드로 전환`.
 
 ### 푸터 (`components/layout/Footer.js`)
 
