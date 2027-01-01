@@ -28,7 +28,7 @@ export default function CategoryFilter({
           <button
             key={category.id}
             className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-              isActive ? 'ring-2 ring-offset-1' : ''
+              isActive ? 'ring-2 ring-offset-1 dark:ring-offset-gray-950' : ''
             }`}
             style={{
               backgroundColor: `${category.color}20`,

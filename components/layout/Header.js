@@ -1,4 +1,5 @@
 import { UserButton } from '@clerk/nextjs';
+import ThemeToggle from '@/components/layout/ThemeToggle';
 
 export default function Header() {
   return (
@@ -7,7 +8,10 @@ export default function Header() {
         <h1 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
           AI 뉴스 수집기
         </h1>
-        <UserButton />
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <UserButton />
+        </div>
       </div>
     </header>
   );

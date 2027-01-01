@@ -23,7 +23,7 @@ npx drizzle-kit studio     # DB 브라우저
 
 ## 코딩 컨벤션
 
-- JavaScript만 사용 (TypeScript 아님). 카멜 케이스, 2칸 들여쓰기, 주석은 한글, 다크 모드는 시스템 설정(`prefers-color-scheme`)을 따르므로 색상 클래스에 `dark:` 변형을 함께 작성
+- JavaScript만 사용 (TypeScript 아님). 카멜 케이스, 2칸 들여쓰기, 주석은 한글, 다크 모드는 `<html class="dark">` 클래스 기반(헤더 토글로 전환, 선택은 localStorage `theme`에 저장, 미선택 시 시스템 설정)이므로 색상 클래스에 `dark:` 변형을 함께 작성
 - import 경로 별칭 `@/` = 프로젝트 루트 (`jsconfig.json`)
 - `.claude/settings.json`의 PostToolUse 훅이 `.js` 파일 Edit/Write 후 Prettier를 자동 실행 (`.prettierrc`: 작은따옴표, 세미콜론, trailing comma es5)
 - 이 Next.js(16)는 학습 데이터와 다를 수 있으므로 코드 작성 전 `node_modules/next/dist/docs/`의 관련 가이드를 확인 (`AGENTS.md`)
